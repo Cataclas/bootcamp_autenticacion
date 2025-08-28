@@ -1,0 +1,27 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: "crediya-autenticacion"
+  devtools:
+    add-properties: false
+  profiles:
+    include: null
+  r2dbc:
+    url: "r2dbc:h2:mem:///crediya_auth;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE"
+    username: "sa"
+    password: ""
+  sql:
+    init:
+      mode: always
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"

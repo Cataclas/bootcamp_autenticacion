@@ -12,7 +12,7 @@ buildCache {
     }
 }
 
-rootProject.name = 'JavaReactivo'
+rootProject.name = 'crediya-autenticacion'
 
 include ':app-service'
 include ':model'

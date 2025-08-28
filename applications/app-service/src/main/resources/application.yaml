@@ -2,15 +2,18 @@ server:
   port: 8080
 spring:
   application:
-    name: "JavaReactivo"
+    name: "crediya-autenticacion"
   devtools:
     add-properties: false
-  h2:
-    console:
-      enabled: true
-      path: "/h2"
   profiles:
     include: null
+  r2dbc:
+    url: "r2dbc:postgresql://localhost:5432/crediya_auth"
+    username: "crediya_user"
+    password: "crediya_pass"
+  sql:
+    init:
+      mode: always
 management:
   endpoints:
     web:
@@ -22,17 +25,3 @@ management:
         enabled: true
 cors:
   allowed-origins: "http://localhost:4200,http://localhost:8080"
-
-routes:
-  paths:
-    tasks: "/api/v1/tasks"
-    tasksById: "/api/v1/tasks/{id}"
-
-adapters:
-  r2dbc:
-    host: "localhost"
-    port: 5432
-    database: "test"
-    schema: "public"
-    username: "test"
-    password: "P@55w0rd"
